@@ -1,6 +1,6 @@
 ### How to install **PureFTPd**
 
-# iNstall RPMForge repo **&&** get the latest version of Pure FTPd
+> iNstall RPMForge repo **&&** get the latest version of Pure FTPd
 
 ```bash
 rpm -Uvh http://pkgs.repoforge.org/rpmforge-release/rpmforge-release-0.5.3-1.el6.rf.x86_64.rpm **&&** yum install pure-ftpd -y
