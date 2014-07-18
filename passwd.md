@@ -1,0 +1,1 @@
+please check **[passwd](https://github.com/cybernet/linux/blob/centos/etc/cron.daily/passwd)**
