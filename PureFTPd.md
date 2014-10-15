@@ -14,7 +14,7 @@ iptables -I INPUT -m tcp -p tcp --dport 20:21 -j ACCEPT
 # Configure Pure FTPd
 
 ```sh
-cd /etc/pure-ftpd && wget -N https://raw.github.com/cybernet/linux/centos/etc/pure-ftpd/pure-ftpd.conf && touch pureftpd.pdb
+cd /etc/pure-ftpd && wget -N https://raw.githubusercontent.com/cybernet/linux/centos/etc/pure-ftpd/pure-ftpd.conf && touch pureftpd.pdb
 ```
 
 ```sh
