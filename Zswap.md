@@ -1,18 +1,18 @@
-Overview:
+### Overview:
 
-Zswap is a lightweight compressed cache for swap pages. It takes pages that are
+**Zswap** is a lightweight compressed cache for swap pages. It takes pages that are
 in the process of being swapped out and attempts to compress them into a
-dynamically allocated RAM-based memory pool.  zswap basically trades CPU cycles
+dynamically allocated _RAM-based_ memory pool.  **zswap** basically trades CPU cycles
 for potentially reduced swap I/O.  This trade-off can also result in a
 significant performance improvement if reads from the compressed cache are
 faster than reads from a swap device.
 
-NOTE: Zswap is a new feature as of v3.11 and interacts heavily with memory
+NOTE: **Zswap** is a new feature as of v3.11 and interacts heavily with memory
 reclaim.  This interaction has not been fully explored on the large set of
-potential configurations and workloads that exist.  For this reason, zswap
-is a work in progress and should be considered experimental.
+potential configurations and workloads that exist.  For this reason, **zswap**
+**is a work in progress and should be considered experimental**.
 
-Some potential benefits:
+### Some potential benefits:
 * Desktop/laptop users with limited RAM capacities can mitigate the
     performance impact of swapping.
 * Overcommitted guests that share a common I/O resource can
@@ -22,17 +22,17 @@ Some potential benefits:
 * Users with SSDs as swap devices can extend the life of the device by
     drastically reducing life-shortening writes.
 
-Zswap evicts pages from compressed cache on an LRU basis to the backing swap
+**Zswap** evicts pages from compressed cache on an LRU basis to the backing swap
 device when the compressed pool reaches its size limit.  This requirement had
 been identified in prior community discussions.
 
-Zswap is disabled by default but can be enabled at boot time by setting
-the "enabled" attribute to 1 at boot time. ie: zswap.enabled=1.  Zswap
+**Zswap** is disabled by default but can be enabled at boot time by setting
+the "enabled" attribute to 1 at boot time. ie: _zswap.enabled=1_.  Zswap
 can also be enabled and disabled at runtime using the sysfs interface.
 An example command to enable zswap at runtime, assuming sysfs is mounted
 at /sys, is:
 
-    echo 1 > /sys/module/zswap/parameters/enabled
+    `echo 1 > /sys/module/zswap/parameters/enabled`
 
 When zswap is disabled at runtime it will stop storing pages that are
 being swapped out.  However, it will _not_ immediately write out or fault
@@ -45,7 +45,7 @@ compressed pool.
 
 **Design:**
 
-**Zswap** receives pages for compression through the Frontswap API and is able to
+**Zswap** receives pages for compression through the FrontSwap API and is able to
 evict pages from its own compressed pool on an LRU basis and write them back to
 the backing swap device in the case that the compressed pool is full.
 
@@ -55,10 +55,10 @@ returned by the allocation routine and that handle must be mapped before being
 accessed.  The compressed memory pool grows on demand and shrinks as compressed
 pages are freed.  The pool is not preallocated.  By default, a zpool of type
 zbud is created, but it can be selected at boot time by setting the "zpool"
-attribute, e.g. zswap.zpool=zbud.  It can also be changed at runtime using the
+attribute, e.g. _zswap.zpool=zbud_.  It can also be changed at runtime using the
 sysfs "zpool" attribute, e.g.
 
-    echo zbud > /sys/module/zswap/parameters/zpool
+    `echo zbud > /sys/module/zswap/parameters/zpool`
 
 The zbud type zpool allocates exactly 1 page to store 2 compressed pages, which
 means the compression ratio will always be 2:1 or worse (because of half-full
@@ -79,18 +79,18 @@ handler.
 
 Once there are no PTEs referencing a swap page stored in zswap (i.e. the count
 in the swap_map goes to 0) the swap code calls the zswap invalidate function,
-via frontswap, to free the compressed entry.
+via _frontswap_, to free the compressed entry.
 
 **Zswap** seeks to be simple in its policies.  Sysfs attributes allow for one user
 controlled policy:
-* max_pool_percent - The maximum percentage of memory that the compressed
+* _max_pool_percent_ - The maximum percentage of memory that the compressed
     pool can occupy.
 
-The default compressor is lzo, but it can be selected at boot time by setting
-the “compressor” attribute, e.g. **zswap.compressor=lzo**.  It can also be changed
+The default compressor is **lzo**, but it can be selected at boot time by setting
+the “compressor” attribute, e.g. _zswap.compressor=lzo_.  It can also be changed
 at runtime using the sysfs "compressor" attribute, e.g.
 
-    echo lzo > /sys/module/zswap/parameters/compressor
+    `echo lzo > /sys/module/zswap/parameters/compressor`
 
 When the **zpool** and/or compressor parameter is changed at runtime, any existing
 compressed pages are not modified; they are left in their own **zpool**.  When a
